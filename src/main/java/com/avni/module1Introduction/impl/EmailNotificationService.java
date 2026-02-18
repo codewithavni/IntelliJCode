@@ -1,6 +1,15 @@
 package com.avni.module1Introduction.impl;
 
 import com.avni.module1Introduction.NotificationService;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.annotation.Primary;
+import org.springframework.stereotype.Component;
+
+//@Primary  //Primary ka mtlb h ki ye wali class ka code execute hoga in case of multiple beans.
+@Component
+@Qualifier("EmailNotif")//another way to resolve multiple beans problem
+//@ConditionalOnProperty(name = "notification.type", havingValue = "email")
 
 public class EmailNotificationService implements NotificationService {
 
